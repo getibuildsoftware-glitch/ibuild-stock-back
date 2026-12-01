@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @Data
 @Entity
 @Table(name = "ticket")
-@SequenceGenerator(name = "seq_ticket", sequenceName = "seq_ticket", allocationSize = 1, initialValue = 1)
+@SequenceGenerator(name = "seq_ticket", sequenceName = "seq_ticket", allocationSize = 1)
 public class Ticket {
 
     @Id
@@ -57,7 +57,7 @@ public class Ticket {
     private Users openedByUser;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "closed_by_user_id", nullable = true,
+    @JoinColumn(name = "closed_by_user_id",
         foreignKey = @ForeignKey(value = ConstraintMode.CONSTRAINT, name = "closed_by_user_fk"))
     private Users closedByUser;
 

@@ -10,7 +10,7 @@ import java.time.LocalDate;
 @Data
 @Table(name = "company", uniqueConstraints = {
         @UniqueConstraint(name = "unique_person_company", columnNames = "person_id")})
-@SequenceGenerator(name = "seq_company", sequenceName = "seq_company", allocationSize = 1, initialValue = 1)
+@SequenceGenerator(name = "seq_company", sequenceName = "seq_company", allocationSize = 1)
 public class Company {
 
     @Id
@@ -24,10 +24,10 @@ public class Company {
     @NotNull(message = "The plan should be informed")
     private Plan plan;
 
-    @Column(nullable = true)
+    @Column(name = "total_users")
     private Integer totalUsers = 0;
 
-    @Column(nullable = true)
+    @Column(name = "total_customer")
     private Integer totalCustomer = 0;
 
     @Column(nullable = false)
@@ -40,7 +40,7 @@ public class Company {
     @NotNull(message = "LogoType should be informed")
     private String logoType;
 
-    @Column(nullable = true)
+    @Column(name = "plan_validity")
     private LocalDate planValidity;
 
     @JoinColumn(name = "person_id", nullable = false,

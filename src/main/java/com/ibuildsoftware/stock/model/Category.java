@@ -9,7 +9,7 @@ import lombok.Data;
 @Entity
 @Data
 @Table(name = "category")
-@SequenceGenerator(name = "seq_category", sequenceName = "seq_category", allocationSize = 1, initialValue = 1)
+@SequenceGenerator(name = "seq_category", sequenceName = "seq_category", allocationSize = 1)
 public class Category {
 
     @Id

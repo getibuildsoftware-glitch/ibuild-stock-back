@@ -14,7 +14,7 @@ import lombok.Data;
 })
 @SequenceGenerator(name = "seq_customer_employee",
     sequenceName = "seq_customer_employee",
-    allocationSize = 1, initialValue = 1)
+    allocationSize = 1)
 public class CustomerEmployee {
 
     @Id
@@ -27,7 +27,7 @@ public class CustomerEmployee {
     private CustomerEmployeeType customerEmployeeType;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = true,
+    @JoinColumn(name = "user_id",
         foreignKey = @ForeignKey(value = ConstraintMode.CONSTRAINT, name = "user_fk"))
     private Users users;
 

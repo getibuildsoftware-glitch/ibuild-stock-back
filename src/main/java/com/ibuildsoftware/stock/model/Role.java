@@ -12,7 +12,7 @@ import org.springframework.security.core.GrantedAuthority;
 @Table(name = "role", uniqueConstraints = {
         @UniqueConstraint(name = "unique_access", columnNames = "access")
 })
-@SequenceGenerator(name = "seq_role", sequenceName = "seq_role", allocationSize = 1, initialValue = 1)
+@SequenceGenerator(name = "seq_role", sequenceName = "seq_role", allocationSize = 1)
 public class Role implements GrantedAuthority {
 
     @Id

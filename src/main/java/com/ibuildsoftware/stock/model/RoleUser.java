@@ -8,7 +8,7 @@ import lombok.Data;
 @Table(name = "role_user", uniqueConstraints = {
         @UniqueConstraint(name = "unique_role_user", columnNames = { "access_id", "user_id" })
 })
-@SequenceGenerator(name = "seq_role_user", sequenceName = "seq_role_user", allocationSize = 1, initialValue = 1)
+@SequenceGenerator(name = "seq_role_user", sequenceName = "seq_role_user", allocationSize = 1)
 public class RoleUser {
 
     @Id

@@ -1,11 +1,11 @@
 package com.ibuildsoftware.stock.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -14,13 +14,14 @@ import java.util.Collection;
 import java.util.List;
 
 @Data
+@NullMarked
 @Entity
 @Table(name = "users", uniqueConstraints = {
     @UniqueConstraint(name="unique_customer_employee", columnNames = {"customer_employee_id"}),
     @UniqueConstraint(name="unique_login", columnNames = {"login"}),
     @UniqueConstraint(name="unique_password", columnNames = {"password"})
 })
-@SequenceGenerator(name = "seq_users", sequenceName = "seq_users", allocationSize = 1, initialValue = 1)
+@SequenceGenerator(name = "seq_users", sequenceName = "seq_users", allocationSize = 1)
 public class Users implements UserDetails {
 
     @Id
@@ -62,7 +63,7 @@ public class Users implements UserDetails {
         inverseJoinColumns = @JoinColumn(name = "access_id", //~> Represents the role table
         foreignKey = @ForeignKey(name = "access_fk"))
     )
-    private List<Role> access = new ArrayList<Role>();
+    private List<Role> access = new ArrayList<>();
 
     @NotNull(message = "The company should be informed")
     @ManyToOne(fetch = FetchType.EAGER)
@@ -77,12 +78,12 @@ public class Users implements UserDetails {
 
     @Override
     public String getUsername() {
-        return this.login;
+        return login;
     }
 
     @JsonIgnore
     @Override
-    public @Nullable String getPassword() {
+    public String getPassword() {
         return this.password;
     }
 

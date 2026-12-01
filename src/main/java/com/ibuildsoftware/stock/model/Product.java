@@ -8,7 +8,7 @@ import lombok.Data;
 @Entity
 @Data
 @Table(name = "product", uniqueConstraints = {@UniqueConstraint(name = "unique_sku", columnNames = "sku")})
-@SequenceGenerator(name = "seq_product", sequenceName = "seq_product", allocationSize = 1, initialValue = 1)
+@SequenceGenerator(name = "seq_product", sequenceName = "seq_product", allocationSize = 1)
 public class Product {
 
     @Id

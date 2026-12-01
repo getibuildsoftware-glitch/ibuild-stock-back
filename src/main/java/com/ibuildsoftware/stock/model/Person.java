@@ -15,7 +15,7 @@ import java.time.LocalDate;
         @UniqueConstraint(name = "unique_identifier_value", columnNames = "identifierValue"),
         @UniqueConstraint(name = "unique_email", columnNames = "email")
 })
-@SequenceGenerator(name = "seq_person", sequenceName = "seq_person", allocationSize = 1, initialValue = 1)
+@SequenceGenerator(name = "seq_person", sequenceName = "seq_person", allocationSize = 1)
 public class Person {
 
     @Id

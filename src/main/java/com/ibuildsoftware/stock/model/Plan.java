@@ -8,7 +8,7 @@ import lombok.Data;
 @Entity
 @Data
 @Table(name = "plan")
-@SequenceGenerator(name = "seq_plan", sequenceName = "seq_plan", allocationSize = 1, initialValue = 1)
+@SequenceGenerator(name = "seq_plan", sequenceName = "seq_plan", allocationSize = 1)
 public class Plan {
 
     @Id

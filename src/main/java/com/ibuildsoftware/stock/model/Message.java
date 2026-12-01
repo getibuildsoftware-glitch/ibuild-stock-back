@@ -10,7 +10,7 @@ import java.time.LocalDate;
 @Data
 @Entity
 @Table(name = "message")
-@SequenceGenerator(name = "seq_message", sequenceName = "seq_message", allocationSize = 1, initialValue = 1)
+@SequenceGenerator(name = "seq_message", sequenceName = "seq_message", allocationSize = 1)
 public class Message {
 
     @Id
