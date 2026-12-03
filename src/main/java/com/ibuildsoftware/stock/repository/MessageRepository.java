@@ -24,16 +24,14 @@ public interface MessageRepository extends JpaRepository<Message, Long> {
      */
     @Query("select m from Message m where m.ticket.id = :ticketId "
             + "and m.company.id = :companyId order by m.sentDate asc")
-    List<Message> findByTicketId(
-            @Param("ticketId") Long ticketId, @Param("companyId") Long companyId);
+    List<Message> findByTicketId(@Param("ticketId") Long ticketId, @Param("companyId") Long companyId);
 
     /*
      * Retrieves unread messages for the ticket passed as a parameter
      */
     @Query("select m from Message m where m.ticket.id = :ticketId "
             + "and m.company.id = :companyId and m.read = false order by m.sentDate asc")
-    List<Message> findUnreadByTicketId(
-            @Param("ticketId") Long ticketId, @Param("companyId") Long companyId);
+    List<Message> findUnreadByTicketId(@Param("ticketId") Long ticketId, @Param("companyId") Long companyId);
 
     /*Deletes a message for the specified company*/
     @Transactional
