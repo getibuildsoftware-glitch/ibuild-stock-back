@@ -1,6 +1,7 @@
 package com.ibuildsoftware.stock.repository;
 
 import com.ibuildsoftware.stock.model.Company;
+import lombok.NonNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -11,6 +12,12 @@ import java.util.Optional;
 
 @Repository
 public interface CompanyRepository extends JpaRepository<Company, Long> {
+
+    /*
+     * Retrieves the company with the specified ID
+     */
+    @Query("select c from Company c where c.id = :id")
+    Optional<Company> findById(@Param("id") @NonNull Long id);
 
     /*
      * Retrieves the company associated with the specified person
